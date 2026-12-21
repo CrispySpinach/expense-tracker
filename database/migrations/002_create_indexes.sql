@@ -27,4 +27,9 @@ CREATE INDEX transactions_user_type_active_idx
     ON transactions (user_id, type)
     WHERE is_deleted = FALSE;
 
+-- Non-partial index covering the composite FK's referencing columns so category key updates
+-- do not scan soft-deleted rows.
+CREATE INDEX transactions_category_fk_idx
+    ON transactions (category_id, user_id, type);
+
 COMMIT;

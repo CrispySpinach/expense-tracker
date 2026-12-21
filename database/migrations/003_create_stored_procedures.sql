@@ -27,6 +27,8 @@ CREATE PROCEDURE sp_create_user(
     INOUT p_result  jsonb
 )
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
     v_email VARCHAR(255);
@@ -87,6 +89,8 @@ CREATE PROCEDURE sp_login_user(
     INOUT p_result jsonb
 )
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
     v_email VARCHAR(255);
@@ -132,6 +136,8 @@ CREATE PROCEDURE sp_get_user_by_id(
     INOUT p_result jsonb
 )
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
     v_user RECORD;
@@ -167,6 +173,8 @@ CREATE PROCEDURE sp_update_user(
     INOUT p_result jsonb
 )
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
     v_email VARCHAR(255);
@@ -233,6 +241,8 @@ CREATE PROCEDURE sp_create_category(
     INOUT p_result jsonb
 )
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
     v_name VARCHAR(100);
@@ -258,9 +268,15 @@ BEGIN
             DETAIL = jsonb_build_object('field', 'name', 'message', 'A category with this name and type already exists')::text;
     END IF;
 
-    INSERT INTO categories (user_id, name, type)
-    VALUES (p_user_id, v_name, p_type)
-    RETURNING id, name, type, created_at INTO v_cat;
+    BEGIN
+        INSERT INTO categories (user_id, name, type)
+        VALUES (p_user_id, v_name, p_type)
+        RETURNING id, name, type, created_at INTO v_cat;
+    EXCEPTION WHEN unique_violation THEN
+        -- Covers a concurrent create of the same name/type (partial unique index).
+        RAISE EXCEPTION USING ERRCODE = 'TX005', MESSAGE = 'CATEGORY_ALREADY_EXISTS',
+            DETAIL = jsonb_build_object('field', 'name', 'message', 'A category with this name and type already exists')::text;
+    END;
 
     p_result := jsonb_build_object(
         'success', true,
@@ -280,6 +296,8 @@ CREATE PROCEDURE sp_get_categories(
     INOUT p_result jsonb
 )
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
     v_data jsonb;
@@ -307,6 +325,8 @@ CREATE PROCEDURE sp_get_category_by_id(
     INOUT p_result jsonb
 )
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
     v_cat RECORD;
@@ -344,6 +364,8 @@ CREATE PROCEDURE sp_update_category(
     INOUT p_result jsonb
 )
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
     v_name VARCHAR(100);
@@ -391,10 +413,16 @@ BEGIN
             DETAIL = jsonb_build_object('field', 'type', 'message', 'Category type cannot be changed because it is referenced by transactions')::text;
     END IF;
 
-    UPDATE categories c
-    SET name = v_name,
-        type = p_type
-    WHERE c.id = p_category_id;
+    BEGIN
+        UPDATE categories c
+        SET name = v_name,
+            type = p_type
+        WHERE c.id = p_category_id;
+    EXCEPTION WHEN unique_violation THEN
+        -- Covers a concurrent rename to the same name/type (partial unique index).
+        RAISE EXCEPTION USING ERRCODE = 'TX005', MESSAGE = 'CATEGORY_ALREADY_EXISTS',
+            DETAIL = jsonb_build_object('field', 'name', 'message', 'A category with this name and type already exists')::text;
+    END;
 
     SELECT c.id, c.name, c.type, c.created_at
     INTO v_cat
@@ -420,6 +448,8 @@ CREATE PROCEDURE sp_delete_category(
     INOUT p_result jsonb
 )
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
     v_now TIMESTAMPTZ := NOW();
@@ -475,6 +505,8 @@ CREATE PROCEDURE sp_create_transaction(
     INOUT p_result     jsonb
 )
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
     v_cat   RECORD;
@@ -514,7 +546,8 @@ BEGIN
     FROM categories c
     WHERE c.id = p_category_id
       AND c.user_id = p_user_id
-      AND c.is_deleted = FALSE;
+      AND c.is_deleted = FALSE
+    FOR SHARE;
 
     IF NOT FOUND THEN
         RAISE EXCEPTION USING ERRCODE = 'TX003', MESSAGE = 'CATEGORY_NOT_FOUND',
@@ -561,6 +594,8 @@ CREATE PROCEDURE sp_get_transactions(
     INOUT p_result jsonb
 )
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
     v_page      INTEGER := coalesce(p_page, 1);
@@ -651,6 +686,8 @@ CREATE PROCEDURE sp_get_transaction_by_id(
     INOUT p_result   jsonb
 )
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
     v_txn RECORD;
@@ -698,6 +735,8 @@ CREATE PROCEDURE sp_update_transaction(
     INOUT p_result     jsonb
 )
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
     v_existing RECORD;
@@ -751,7 +790,8 @@ BEGIN
     FROM categories c
     WHERE c.id = p_category_id
       AND c.user_id = p_user_id
-      AND c.is_deleted = FALSE;
+      AND c.is_deleted = FALSE
+    FOR SHARE;
 
     IF NOT FOUND THEN
         RAISE EXCEPTION USING ERRCODE = 'TX003', MESSAGE = 'CATEGORY_NOT_FOUND',
@@ -797,6 +837,8 @@ CREATE PROCEDURE sp_delete_transaction(
     INOUT p_result   jsonb
 )
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
     v_now TIMESTAMPTZ := NOW();
@@ -836,6 +878,8 @@ CREATE PROCEDURE sp_get_financial_summary(
     INOUT p_result jsonb
 )
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
     v_start        DATE := date_trunc('month', CURRENT_DATE)::date;
@@ -873,6 +917,8 @@ CREATE PROCEDURE sp_get_monthly_summary(
     INOUT p_result jsonb
 )
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
     v_start   DATE;
@@ -909,6 +955,32 @@ BEGIN
             'totalIncome', v_income::text,
             'totalExpense', v_expense::text,
             'balance', (v_income - v_expense)::text
+        )
+    );
+END;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- Health / readiness
+-- ---------------------------------------------------------------------------
+
+DROP PROCEDURE IF EXISTS sp_health_check(jsonb);
+CREATE PROCEDURE sp_health_check(
+    INOUT p_result jsonb
+)
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $$
+BEGIN
+    -- Touches the database so a dead connection or broken schema fails the call.
+    PERFORM 1 FROM default_categories dc LIMIT 1;
+
+    p_result := jsonb_build_object(
+        'success', true,
+        'data', jsonb_build_object(
+            'status', 'ok',
+            'database', 'up'
         )
     );
 END;

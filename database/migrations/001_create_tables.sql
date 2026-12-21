@@ -1,7 +1,8 @@
 -- 001_create_tables.sql
 -- Purpose: create the application tables, primary keys, check constraints and the composite
 -- foreign key that enforces category ownership + category/transaction type compatibility.
--- Users, categories and transactions are soft-deleted; nothing here permits a physical delete path.
+-- Categories and transactions are soft-deleted; users have no delete operation in v1.0.
+-- Nothing here permits a physical delete path.
 BEGIN;
 
 CREATE TABLE users (

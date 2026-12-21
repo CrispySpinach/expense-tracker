@@ -11,7 +11,8 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "db:init": "psql \"$DATABASE_URL\" -v ON_ERROR_STOP=1 -f database/init.sql"
+    "db:init": "psql \"$MIGRATION_DATABASE_URL\" -v ON_ERROR_STOP=1 -f database/init.sql",
+    "db:setup": "node scripts/setup-db.mjs"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

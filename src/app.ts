@@ -8,15 +8,16 @@ import { authRouter } from './routes/auth.routes.js';
 import { categoryRouter } from './routes/category.routes.js';
 import { transactionRouter } from './routes/transaction.routes.js';
 import { summaryRouter } from './routes/summary.routes.js';
+import { healthController } from './controllers/health.controller.js';
 import { errorMiddleware } from './middlewares/error.middleware.js';
 
 export function createApp() {
   const app = express();
   app.use(express.json({ limit: '100kb' }));
 
-  app.get('/health', (_req, res) => {
-    res.json({ success: true, message: 'Service is healthy', data: { status: 'ok' } });
-  });
+  // Liveness: process is up. Readiness: process can reach PostgreSQL via a stored procedure.
+  app.get('/health', healthController.liveness);
+  app.get('/health/ready', healthController.readiness);
 
   const openapiPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../docs/openapi.yaml');
   if (fs.existsSync(openapiPath)) {

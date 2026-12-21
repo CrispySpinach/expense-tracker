@@ -43,12 +43,13 @@ describe('Transactions', () => {
     expect(expense.body.data).toMatchObject({ amount: '25000.50', description: null });
   });
 
-  it('defaults transactionDate to today when omitted', async () => {
+  it('defaults transactionDate to the database CURRENT_DATE when omitted', async () => {
     const user = await registerUser();
     const foodId = await categoryId(user.token, 'Food', 'expense');
-    const today = new Date().toLocaleDateString('en-CA');
+    const { pool } = await import('../src/config/database.js');
+    const todayResult = await pool.query('SELECT CURRENT_DATE::text AS today');
     const res = await createTx(user.token, { categoryId: foodId, type: 'expense', amount: '1000' });
-    expect(res.body.data.transactionDate).toBe(today);
+    expect(res.body.data.transactionDate).toBe(todayResult.rows[0].today);
   });
 
   it('rejects negative, zero, malformed and overly precise amounts', async () => {

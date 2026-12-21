@@ -14,7 +14,8 @@ export const transactionService = {
         type: input.type,
         amount: String(input.amount),
         description: input.description ?? null,
-        transactionDate: input.transactionDate ?? new Date().toLocaleDateString('en-CA'),
+        // Let the procedure default the date with CURRENT_DATE so the database timezone is authoritative.
+        transactionDate: input.transactionDate ?? null,
       })
       .then((r) => r.data);
   },

@@ -6,6 +6,8 @@ info:
     Personal finance backend: users, categories, income/expense transactions and monthly summaries.
     All database access happens inside PostgreSQL stored procedures called via `CALL sp_*(...)`.
     Money values are transported as decimal strings (IDR only) to preserve `NUMERIC(15,2)` precision.
+    Cross-user access to a resource returns 404 (not 403) so resource existence is not leaked.
+    Every error response (400/401/404/409/500) uses the same ErrorResponse envelope.
 servers:
   - url: /
 tags:
@@ -14,6 +16,7 @@ tags:
   - name: Transactions
   - name: Summary
   - name: Health
+  - name: Docs
 paths:
   /health:
     get:
@@ -36,6 +39,61 @@ paths:
                           status:
                             type: string
                             example: ok
+  /health/ready:
+    get:
+      tags: [Health]
+      summary: Readiness check — database reachable (procedure sp_health_check)
+      description: Calls the sp_health_check stored procedure. Returns 503 when the database is unreachable.
+      security: []
+      responses:
+        '200':
+          description: Service is ready
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessResponse'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          status:
+                            type: string
+                            example: ok
+                          database:
+                            type: string
+                            example: up
+        '503':
+          description: Database unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/docs:
+    get:
+      tags: [Docs]
+      summary: Swagger UI (interactive API documentation)
+      security: []
+      responses:
+        '200':
+          description: Swagger UI HTML page
+          content:
+            text/html:
+              schema:
+                type: string
+  /api/v1/openapi.json:
+    get:
+      tags: [Docs]
+      summary: OpenAPI 3.0 document as JSON
+      security: []
+      responses:
+        '200':
+          description: OpenAPI document
+          content:
+            application/json:
+              schema:
+                type: object
   /api/v1/auth/register:
     post:
       tags: [Authentication]
@@ -62,6 +120,8 @@ paths:
                   type: string
                   description: 8-72 characters, at least one letter and one number
       responses:
+        '500':
+          $ref: '#/components/responses/InternalError'
         '201':
           description: User registered
           content:
@@ -102,6 +162,8 @@ paths:
                 password:
                   type: string
       responses:
+        '500':
+          $ref: '#/components/responses/InternalError'
         '200':
           description: Login successful
           content:
@@ -129,6 +191,8 @@ paths:
       security:
         - bearerAuth: []
       responses:
+        '500':
+          $ref: '#/components/responses/InternalError'
         '200':
           description: Profile
           content:
@@ -164,6 +228,8 @@ paths:
                   format: email
                   maxLength: 255
       responses:
+        '500':
+          $ref: '#/components/responses/InternalError'
         '200':
           description: Profile updated
           content:
@@ -188,6 +254,8 @@ paths:
       security:
         - bearerAuth: []
       responses:
+        '500':
+          $ref: '#/components/responses/InternalError'
         '200':
           description: Active categories ordered by type then name
           content:
@@ -223,6 +291,8 @@ paths:
                 type:
                   $ref: '#/components/schemas/CategoryType'
       responses:
+        '500':
+          $ref: '#/components/responses/InternalError'
         '201':
           description: Category created
           content:
@@ -249,6 +319,8 @@ paths:
       security:
         - bearerAuth: []
       responses:
+        '500':
+          $ref: '#/components/responses/InternalError'
         '200':
           description: Category detail
           content:
@@ -286,6 +358,8 @@ paths:
                 type:
                   $ref: '#/components/schemas/CategoryType'
       responses:
+        '500':
+          $ref: '#/components/responses/InternalError'
         '200':
           description: Category updated
           content:
@@ -312,6 +386,8 @@ paths:
       security:
         - bearerAuth: []
       responses:
+        '500':
+          $ref: '#/components/responses/InternalError'
         '200':
           description: Category soft deleted
           content:
@@ -377,6 +453,8 @@ paths:
             enum: [date_desc, date_asc, amount_desc, amount_asc]
             default: date_desc
       responses:
+        '500':
+          $ref: '#/components/responses/InternalError'
         '200':
           description: Paginated transaction list
           content:
@@ -429,6 +507,8 @@ paths:
                   format: date
                   description: Defaults to the current date
       responses:
+        '500':
+          $ref: '#/components/responses/InternalError'
         '201':
           description: Transaction created
           content:
@@ -455,6 +535,8 @@ paths:
       security:
         - bearerAuth: []
       responses:
+        '500':
+          $ref: '#/components/responses/InternalError'
         '200':
           description: Transaction detail
           content:
@@ -502,6 +584,8 @@ paths:
                   type: string
                   format: date
       responses:
+        '500':
+          $ref: '#/components/responses/InternalError'
         '200':
           description: Transaction updated
           content:
@@ -525,6 +609,8 @@ paths:
       security:
         - bearerAuth: []
       responses:
+        '500':
+          $ref: '#/components/responses/InternalError'
         '200':
           description: Transaction soft deleted
           content:
@@ -549,6 +635,8 @@ paths:
       security:
         - bearerAuth: []
       responses:
+        '500':
+          $ref: '#/components/responses/InternalError'
         '200':
           description: Current month totals
           content:
@@ -584,6 +672,8 @@ paths:
             minimum: 1
             maximum: 12
       responses:
+        '500':
+          $ref: '#/components/responses/InternalError'
         '200':
           description: Selected month totals
           content:
@@ -641,6 +731,12 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
     ConflictError:
       description: Conflict (duplicate email, duplicate category, category in use)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    InternalError:
+      description: Internal server error
       content:
         application/json:
           schema:

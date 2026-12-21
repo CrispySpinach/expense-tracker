@@ -16,7 +16,7 @@ export interface TransactionValues {
   type: string;
   amount: string;
   description: string | null;
-  transactionDate: string;
+  transactionDate: string | null;
 }
 
 export const transactionRepository = {
