@@ -1,0 +1,56 @@
+{
+  "clientName": "Thunder Client",
+  "environmentName": "Expense Tracker Local",
+  "environmentId": "d3f732ae-216a-4c0c-bc8a-17ea73567d96",
+  "dateExported": "2026-12-21T03:14:41.279Z",
+  "version": "1.2",
+  "variables": [
+    {
+      "name": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "name": "apiVersion",
+      "value": "/api/v1"
+    },
+    {
+      "name": "accessToken",
+      "value": "",
+      "secret": true
+    },
+    {
+      "name": "userId",
+      "value": ""
+    },
+    {
+      "name": "categoryId",
+      "value": ""
+    },
+    {
+      "name": "transactionId",
+      "value": ""
+    },
+    {
+      "name": "expenseCategoryId",
+      "value": ""
+    },
+    {
+      "name": "incomeCategoryId",
+      "value": ""
+    },
+    {
+      "name": "incomeTransactionId",
+      "value": ""
+    },
+    {
+      "name": "optionalTransactionId",
+      "value": ""
+    },
+    {
+      "name": "otherAccessToken",
+      "value": "",
+      "secret": true
+    }
+  ],
+  "ref": "expense-tracker-env#d3f732ae-216a-4c0c-bc8a-17ea73567d96#2026-12-21T03:14:41.279Z#manual"
+}
