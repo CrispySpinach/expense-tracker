@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-21T12:00:00.000Z" agent="ChatGPT" version="24.7.17">
+  <diagram id="expense-use-cases" name="Use Case Diagram">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="system" value="Expense Tracker API" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;strokeWidth=2;verticalAlign=top;align=center;spacingTop=12;fontStyle=1;fontSize=18;" vertex="1" parent="1"><mxGeometry x="300" y="60" width="950" height="820" as="geometry"/></mxCell>
+        <mxCell id="actor" value="User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;" vertex="1" parent="1"><mxGeometry x="90" y="390" width="80" height="140" as="geometry"/></mxCell>
+        <mxCell id="uc_register" value="Register account" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="system"><mxGeometry x="80" y="90" width="210" height="70" as="geometry"/></mxCell>
+        <mxCell id="uc_login" value="Log in" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="system"><mxGeometry x="80" y="190" width="210" height="70" as="geometry"/></mxCell>
+        <mxCell id="uc_profile" value="View / update profile" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="system"><mxGeometry x="80" y="300" width="210" height="70" as="geometry"/></mxCell>
+        <mxCell id="uc_categories" value="Manage categories&#xa;(create, view, update, soft-delete)" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="system"><mxGeometry x="390" y="100" width="300" height="90" as="geometry"/></mxCell>
+        <mxCell id="uc_transactions" value="Manage transactions&#xa;(create, view, update, soft-delete)" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="system"><mxGeometry x="390" y="250" width="300" height="90" as="geometry"/></mxCell>
+        <mxCell id="uc_history" value="View transaction history&#xa;(filter, sort, paginate)" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="system"><mxGeometry x="390" y="410" width="300" height="90" as="geometry"/></mxCell>
+        <mxCell id="uc_summary" value="View financial summary&#xa;(current month / monthly period)" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="system"><mxGeometry x="390" y="570" width="300" height="90" as="geometry"/></mxCell>
+        <mxCell id="note" value="Registration automatically creates the default income and expense categories.&#xa;All protected use cases require a valid JWT.&#xa;Users can access only their own profile, categories, and transactions." style="shape=note;whiteSpace=wrap;html=1;size=18;fontSize=13;align=left;" vertex="1" parent="system"><mxGeometry x="80" y="700" width="610" height="95" as="geometry"/></mxCell>
+        <mxCell id="a1" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="actor" target="uc_register"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a2" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="actor" target="uc_login"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a3" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="actor" target="uc_profile"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a4" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="actor" target="uc_categories"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a5" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="actor" target="uc_transactions"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a6" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="actor" target="uc_history"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a7" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="actor" target="uc_summary"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
