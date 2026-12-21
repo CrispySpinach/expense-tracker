@@ -1,0 +1,4247 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "Expense Tracker API",
+  "collectionId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+  "dateExported": "2026-12-21T03:14:41.279Z",
+  "version": "1.4",
+  "folders": [
+    {
+      "_id": "572aa9ad-b7db-411a-bdc8-a4050b8beb01",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "name": "01 Health",
+      "containerId": "",
+      "created": "2026-12-21T03:14:41.279Z",
+      "sortNum": 1000
+    },
+    {
+      "_id": "72784d17-98fc-4f2a-9278-51ce981ea63e",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "name": "02 Authentication",
+      "containerId": "",
+      "created": "2026-12-21T03:14:41.279Z",
+      "sortNum": 2000
+    },
+    {
+      "_id": "7b4db187-7b56-48bf-be14-e53717e5573e",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "name": "03 Categories",
+      "containerId": "",
+      "created": "2026-12-21T03:14:41.279Z",
+      "sortNum": 3000
+    },
+    {
+      "_id": "03abfc48-f66c-41d1-9240-c7e5157e8e64",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "name": "04 Transactions",
+      "containerId": "",
+      "created": "2026-12-21T03:14:41.279Z",
+      "sortNum": 4000
+    },
+    {
+      "_id": "c10d1e37-b5e3-452e-b672-a24d74bc23c1",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "name": "05 Financial Summary",
+      "containerId": "",
+      "created": "2026-12-21T03:14:41.279Z",
+      "sortNum": 5000
+    },
+    {
+      "_id": "fdb13afe-9655-49a3-9ec0-8adcc411fd4d",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "name": "06 Negative Tests — Auth & Access",
+      "containerId": "",
+      "created": "2026-12-21T03:14:41.279Z",
+      "sortNum": 6000
+    },
+    {
+      "_id": "08911de4-2199-46d4-b656-a219e75b6b30",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "name": "07 Negative Tests — Categories",
+      "containerId": "",
+      "created": "2026-12-21T03:14:41.279Z",
+      "sortNum": 7000
+    },
+    {
+      "_id": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "name": "08 Negative Tests — Transactions",
+      "containerId": "",
+      "created": "2026-12-21T03:14:41.279Z",
+      "sortNum": 8000
+    },
+    {
+      "_id": "82b7b8cf-1980-417d-949e-ab551098f91d",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "name": "09 Negative Tests — Summary",
+      "containerId": "",
+      "created": "2026-12-21T03:14:41.279Z",
+      "sortNum": 9000
+    },
+    {
+      "_id": "375511fd-452a-41f5-8bfb-2c269e98c1f4",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "name": "10 Cleanup — Delete Transactions and Categories",
+      "containerId": "",
+      "created": "2026-12-21T03:14:41.279Z",
+      "sortNum": 10000
+    },
+    {
+      "_id": "44db060d-fff3-480c-9590-860a865d46fd",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "name": "11 Negative Tests — After Deletion",
+      "containerId": "",
+      "created": "2026-12-21T03:14:41.279Z",
+      "sortNum": 11000
+    }
+  ],
+  "requests": [
+    {
+      "_id": "98ee78f8-86f6-4ef9-908b-8ac2dfb4b730",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "572aa9ad-b7db-411a-bdc8-a4050b8beb01",
+      "name": "Health — liveness",
+      "url": "{{baseUrl}}/health",
+      "method": "GET",
+      "sortNum": 1000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "true"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.status",
+          "action": "equal",
+          "value": "ok"
+        }
+      ],
+      "docs": "Liveness probe: the HTTP process is up. Does not touch the database. Expect 200 with data.status = ok.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "e20aa4c6-16df-4cde-9ab0-eee7e913ef54",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "572aa9ad-b7db-411a-bdc8-a4050b8beb01",
+      "name": "Health — readiness",
+      "url": "{{baseUrl}}/health/ready",
+      "method": "GET",
+      "sortNum": 2000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "true"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.status",
+          "action": "equal",
+          "value": "ok"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.database",
+          "action": "equal",
+          "value": "up"
+        }
+      ],
+      "docs": "Readiness probe: calls stored procedure sp_health_check and returns 200 when PostgreSQL is reachable (503 otherwise).",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "3f32e8c2-6fd2-4c13-a85a-5ad58f90c3eb",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "572aa9ad-b7db-411a-bdc8-a4050b8beb01",
+      "name": "OpenAPI document (JSON)",
+      "url": "{{baseUrl}}{{apiVersion}}/openapi.json",
+      "method": "GET",
+      "sortNum": 3000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.info.title",
+          "action": "equal",
+          "value": "Expense Tracker API"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.openapi",
+          "action": "equal",
+          "value": "3.0.3"
+        }
+      ],
+      "docs": "Utility endpoint: returns the OpenAPI 3.0 document served by the app.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "6c93e214-612c-43ea-a137-c1c3fc851c23",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "572aa9ad-b7db-411a-bdc8-a4050b8beb01",
+      "name": "Swagger UI (docs page)",
+      "url": "{{baseUrl}}{{apiVersion}}/docs/",
+      "method": "GET",
+      "sortNum": 4000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "res-body",
+          "custom": "",
+          "action": "contains",
+          "value": "swagger"
+        }
+      ],
+      "docs": "Utility endpoint: Swagger UI HTML page. Expect 200 and an HTML body.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "7b02f600-6191-489a-8d0e-4b8cd83ecf3f",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "72784d17-98fc-4f2a-9278-51ce981ea63e",
+      "name": "Register test user",
+      "url": "{{baseUrl}}{{apiVersion}}/auth/register",
+      "method": "POST",
+      "sortNum": 5000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 201
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "true"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.user.email",
+          "action": "equal",
+          "value": "thunder.tester@example.com"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.token",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "docs": "Registers the main test user. Creates the 11 default categories. Post-request script stores data.token -> accessToken and data.user.id -> userId. On re-runs the account already exists (409): continue with Login.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Thunder Tester\",\n  \"email\": \"thunder.tester@example.com\",\n  \"password\": \"Password123\"\n}",
+        "form": []
+      },
+      "postReq": {
+        "runFilters": [],
+        "inlineScripts": [
+          {
+            "script": [
+              "const body = tc.response.json;",
+              "if (body && body.success && body.data && body.data.token) {",
+              "  tc.setVar(\"accessToken\", body.data.token);",
+              "  if (body.data.user && body.data.user.id) tc.setVar(\"userId\", body.data.user.id);",
+              "}"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "_id": "8fc8fce7-1393-4926-aa55-31d5738f9248",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "72784d17-98fc-4f2a-9278-51ce981ea63e",
+      "name": "Login",
+      "url": "{{baseUrl}}{{apiVersion}}/auth/login",
+      "method": "POST",
+      "sortNum": 6000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "true"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.user.email",
+          "action": "equal",
+          "value": "thunder.tester@example.com"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.token",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "docs": "Logs in the main user. Post-request script stores data.token -> accessToken and data.user.id -> userId. Safe to re-run.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"thunder.tester@example.com\",\n  \"password\": \"Password123\"\n}",
+        "form": []
+      },
+      "postReq": {
+        "runFilters": [],
+        "inlineScripts": [
+          {
+            "script": [
+              "const body = tc.response.json;",
+              "if (body && body.success && body.data && body.data.token) {",
+              "  tc.setVar(\"accessToken\", body.data.token);",
+              "  if (body.data.user && body.data.user.id) tc.setVar(\"userId\", body.data.user.id);",
+              "}"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "_id": "a92b4f2f-f688-4a0d-875d-8da7b6c25ae9",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "72784d17-98fc-4f2a-9278-51ce981ea63e",
+      "name": "Get current user",
+      "url": "{{baseUrl}}{{apiVersion}}/auth/me",
+      "method": "GET",
+      "sortNum": 7000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "true"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.email",
+          "action": "equal",
+          "value": "thunder.tester@example.com"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.id",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "docs": "Returns the profile of the JWT owner (never returns password_hash).",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "8c8d3a4e-7edc-47a6-a89d-62aa91d225ea",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "72784d17-98fc-4f2a-9278-51ce981ea63e",
+      "name": "Update current user",
+      "url": "{{baseUrl}}{{apiVersion}}/auth/me",
+      "method": "PATCH",
+      "sortNum": 8000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.name",
+          "action": "equal",
+          "value": "Thunder Tester Updated"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.email",
+          "action": "equal",
+          "value": "thunder.tester@example.com"
+        }
+      ],
+      "docs": "Partially updates the authenticated profile (name only; email is left unchanged so login keeps working).",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Thunder Tester Updated\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "b7e1cd08-7553-42d8-9fb8-9ab5004a999f",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "7b4db187-7b56-48bf-be14-e53717e5573e",
+      "name": "Get all categories",
+      "url": "{{baseUrl}}{{apiVersion}}/categories",
+      "method": "GET",
+      "sortNum": 9000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data",
+          "action": "istype",
+          "value": "array"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data[10].id",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "docs": "Lists active categories ordered by type then name. A new user has the 11 default categories.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "b49202f3-10f1-4145-ad9b-f8dd3c72cb02",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "7b4db187-7b56-48bf-be14-e53717e5573e",
+      "name": "Create expense category",
+      "url": "{{baseUrl}}{{apiVersion}}/categories",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 201
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.name",
+          "action": "equal",
+          "value": "Thunder Expense"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.type",
+          "action": "equal",
+          "value": "expense"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.id",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "docs": "Creates an expense category. Post-request script stores data.id -> categoryId and expenseCategoryId.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Thunder Expense\",\n  \"type\": \"expense\"\n}",
+        "form": []
+      },
+      "postReq": {
+        "runFilters": [],
+        "inlineScripts": [
+          {
+            "script": [
+              "const body = tc.response.json;",
+              "if (body && body.success && body.data && body.data.id) {",
+              "  tc.setVar(\"categoryId\", body.data.id);",
+              "  tc.setVar(\"expenseCategoryId\", body.data.id);",
+              "}"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "_id": "3568e467-de8a-482c-8d07-76b56bd6c458",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "7b4db187-7b56-48bf-be14-e53717e5573e",
+      "name": "Create income category",
+      "url": "{{baseUrl}}{{apiVersion}}/categories",
+      "method": "POST",
+      "sortNum": 11000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 201
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.name",
+          "action": "equal",
+          "value": "Thunder Income"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.type",
+          "action": "equal",
+          "value": "income"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.id",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "docs": "Creates an income category. Post-request script stores data.id -> incomeCategoryId.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Thunder Income\",\n  \"type\": \"income\"\n}",
+        "form": []
+      },
+      "postReq": {
+        "runFilters": [],
+        "inlineScripts": [
+          {
+            "script": [
+              "const body = tc.response.json;",
+              "if (body && body.success && body.data && body.data.id) {",
+              "  tc.setVar(\"incomeCategoryId\", body.data.id);",
+              "}"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "_id": "c8a2ac2c-0409-4aa5-93a9-b0775ae901d8",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "7b4db187-7b56-48bf-be14-e53717e5573e",
+      "name": "Get category by ID",
+      "url": "{{baseUrl}}{{apiVersion}}/categories/{{categoryId}}",
+      "method": "GET",
+      "sortNum": 12000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.name",
+          "action": "equal",
+          "value": "Thunder Expense"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.type",
+          "action": "equal",
+          "value": "expense"
+        }
+      ],
+      "docs": "Reads the created expense category using categoryId (set by \"Create expense category\").",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "6dcd0d6c-7f76-41a5-8d96-54d062eb996c",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "7b4db187-7b56-48bf-be14-e53717e5573e",
+      "name": "Update category (rename)",
+      "url": "{{baseUrl}}{{apiVersion}}/categories/{{categoryId}}",
+      "method": "PATCH",
+      "sortNum": 13000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.name",
+          "action": "equal",
+          "value": "Thunder Expense Updated"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.type",
+          "action": "equal",
+          "value": "expense"
+        }
+      ],
+      "docs": "Partially updates the category name. Uses categoryId from \"Create expense category\".",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Thunder Expense Updated\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "aaee1422-d7ae-4122-9629-f923174a1bc0",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "03abfc48-f66c-41d1-9240-c7e5157e8e64",
+      "name": "Create income transaction",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions",
+      "method": "POST",
+      "sortNum": 14000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 201
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.type",
+          "action": "equal",
+          "value": "income"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.amount",
+          "action": "equal",
+          "value": "5000000.00"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.description",
+          "action": "equal",
+          "value": "Monthly salary"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.transactionDate",
+          "action": "equal",
+          "value": "2026-12-01"
+        }
+      ],
+      "docs": "Creates an income transaction using incomeCategoryId (from \"Create income category\"). Post-request script stores data.id -> incomeTransactionId and transactionId.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"categoryId\": \"{{incomeCategoryId}}\",\n  \"type\": \"income\",\n  \"amount\": \"5000000\",\n  \"description\": \"Monthly salary\",\n  \"transactionDate\": \"2026-12-01\"\n}",
+        "form": []
+      },
+      "postReq": {
+        "runFilters": [],
+        "inlineScripts": [
+          {
+            "script": [
+              "const body = tc.response.json;",
+              "if (body && body.success && body.data && body.data.id) {",
+              "  tc.setVar(\"transactionId\", body.data.id);",
+              "  tc.setVar(\"incomeTransactionId\", body.data.id);",
+              "}"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "_id": "996d1e23-3afe-4ae3-841e-1fb70e32be22",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "03abfc48-f66c-41d1-9240-c7e5157e8e64",
+      "name": "Create expense transaction",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions",
+      "method": "POST",
+      "sortNum": 15000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 201
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.type",
+          "action": "equal",
+          "value": "expense"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.amount",
+          "action": "equal",
+          "value": "25000.50"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.description",
+          "action": "equal",
+          "value": "Lunch with team"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.transactionDate",
+          "action": "equal",
+          "value": "2026-12-05"
+        }
+      ],
+      "docs": "Creates an expense transaction using expenseCategoryId. Post-request script stores data.id -> transactionId (used by detail/update/filter/delete requests).",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"categoryId\": \"{{expenseCategoryId}}\",\n  \"type\": \"expense\",\n  \"amount\": \"25000.50\",\n  \"description\": \"Lunch with team\",\n  \"transactionDate\": \"2026-12-05\"\n}",
+        "form": []
+      },
+      "postReq": {
+        "runFilters": [],
+        "inlineScripts": [
+          {
+            "script": [
+              "const body = tc.response.json;",
+              "if (body && body.success && body.data && body.data.id) {",
+              "  tc.setVar(\"transactionId\", body.data.id);",
+              "}"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "_id": "2cd0b2f3-a819-4946-a2be-f6701095c346",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "03abfc48-f66c-41d1-9240-c7e5157e8e64",
+      "name": "Create expense transaction (optional fields omitted)",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions",
+      "method": "POST",
+      "sortNum": 16000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 201
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.type",
+          "action": "equal",
+          "value": "expense"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.amount",
+          "action": "equal",
+          "value": "15000.00"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.transactionDate",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "docs": "Optional description and transactionDate: description defaults to null and transactionDate to the database CURRENT_DATE. Post-request script stores data.id -> optionalTransactionId.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"categoryId\": \"{{expenseCategoryId}}\",\n  \"type\": \"expense\",\n  \"amount\": \"15000\"\n}",
+        "form": []
+      },
+      "postReq": {
+        "runFilters": [],
+        "inlineScripts": [
+          {
+            "script": [
+              "const body = tc.response.json;",
+              "if (body && body.success && body.data && body.data.id) {",
+              "  tc.setVar(\"optionalTransactionId\", body.data.id);",
+              "}"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "_id": "27fab3f7-ceb5-405a-a28f-04af78b2e7fc",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "03abfc48-f66c-41d1-9240-c7e5157e8e64",
+      "name": "Get all transactions",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions",
+      "method": "GET",
+      "sortNum": 17000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data",
+          "action": "istype",
+          "value": "array"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.pagination.totalItems",
+          "action": ">=",
+          "value": 3
+        },
+        {
+          "type": "json-query",
+          "custom": "json.pagination.totalPages",
+          "action": "istype",
+          "value": "number"
+        }
+      ],
+      "docs": "Returns the paginated list of active transactions with default page=1, limit=10, sort=date_desc.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "cf506af3-9adb-4ff1-9636-fd87a5ff4e25",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "03abfc48-f66c-41d1-9240-c7e5157e8e64",
+      "name": "Get transaction by ID",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions/{{transactionId}}",
+      "method": "GET",
+      "sortNum": 18000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.amount",
+          "action": "equal",
+          "value": "25000.50"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.type",
+          "action": "equal",
+          "value": "expense"
+        }
+      ],
+      "docs": "Reads the expense transaction created by \"Create expense transaction\" via transactionId.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "b1192f42-c80d-4b79-9129-2d014cdc5d19",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "03abfc48-f66c-41d1-9240-c7e5157e8e64",
+      "name": "Update transaction (amount and description)",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions/{{transactionId}}",
+      "method": "PATCH",
+      "sortNum": 19000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.amount",
+          "action": "equal",
+          "value": "27500.25"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.description",
+          "action": "equal",
+          "value": "Lunch with team (updated)"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.transactionDate",
+          "action": "equal",
+          "value": "2026-12-05"
+        }
+      ],
+      "docs": "Partial update: only amount and description are sent; other fields stay unchanged.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"amount\": \"27500.25\",\n  \"description\": \"Lunch with team (updated)\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "9804d839-6634-4603-87fa-15257a4be738",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "03abfc48-f66c-41d1-9240-c7e5157e8e64",
+      "name": "Update transaction (date)",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions/{{transactionId}}",
+      "method": "PATCH",
+      "sortNum": 20000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.transactionDate",
+          "action": "equal",
+          "value": "2026-12-06"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.amount",
+          "action": "equal",
+          "value": "27500.25"
+        }
+      ],
+      "docs": "Partial update of transactionDate only.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"transactionDate\": \"2026-12-06\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "58faabde-c018-413e-8b52-b80cdc8e7cf7",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "03abfc48-f66c-41d1-9240-c7e5157e8e64",
+      "name": "Filter transactions by type (expense)",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions?type=expense",
+      "method": "GET",
+      "sortNum": 21000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data[0].type",
+          "action": "equal",
+          "value": "expense"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.pagination.totalItems",
+          "action": ">=",
+          "value": 2
+        }
+      ],
+      "docs": "Filtering by transaction type. Only expense transactions are returned.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "c03aeed7-4386-4c4b-acd5-126453676d74",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "03abfc48-f66c-41d1-9240-c7e5157e8e64",
+      "name": "Filter transactions by category",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions?categoryId={{expenseCategoryId}}",
+      "method": "GET",
+      "sortNum": 22000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data",
+          "action": "istype",
+          "value": "array"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.pagination.totalItems",
+          "action": ">=",
+          "value": 2
+        }
+      ],
+      "docs": "Filtering by categoryId (expenseCategoryId from \"Create expense category\").",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "86197f92-5681-497e-a540-f6782069c2b9",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "03abfc48-f66c-41d1-9240-c7e5157e8e64",
+      "name": "Filter transactions by date range",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions?startDate=2026-12-01&endDate=2026-12-06",
+      "method": "GET",
+      "sortNum": 23000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.pagination.totalItems",
+          "action": ">=",
+          "value": 2
+        }
+      ],
+      "docs": "Filtering by inclusive startDate/endDate range.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "141715ee-543c-4c2b-b2c5-72917893ea9f",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "03abfc48-f66c-41d1-9240-c7e5157e8e64",
+      "name": "Combined filters (type + category + date range + sort + pagination)",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions?type=expense&categoryId={{expenseCategoryId}}&startDate=2026-12-01&endDate=2026-12-31&sort=amount_desc&page=1&limit=1",
+      "method": "GET",
+      "sortNum": 24000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.pagination.page",
+          "action": "equal",
+          "value": 1
+        },
+        {
+          "type": "json-query",
+          "custom": "json.pagination.limit",
+          "action": "equal",
+          "value": 1
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data[0].amount",
+          "action": "equal",
+          "value": "27500.25"
+        }
+      ],
+      "docs": "Combines type, category, date range, sort and pagination. With amount_desc the updated expense transaction (27500.25) is first.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "94c783e8-850e-4a08-bf0f-4063ef6bdb87",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "03abfc48-f66c-41d1-9240-c7e5157e8e64",
+      "name": "Pagination — page 1, limit 2",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions?page=1&limit=2",
+      "method": "GET",
+      "sortNum": 25000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.pagination.page",
+          "action": "equal",
+          "value": 1
+        },
+        {
+          "type": "json-query",
+          "custom": "json.pagination.limit",
+          "action": "equal",
+          "value": 2
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data",
+          "action": "istype",
+          "value": "array"
+        }
+      ],
+      "docs": "Pagination example: first page of 2 items.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "ff88d44c-00cd-47b2-bc31-e5518c15f894",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "03abfc48-f66c-41d1-9240-c7e5157e8e64",
+      "name": "Pagination — page 2, limit 2",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions?page=2&limit=2",
+      "method": "GET",
+      "sortNum": 26000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.pagination.page",
+          "action": "equal",
+          "value": 2
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data[0].id",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "docs": "Pagination example: second page of 2 items.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "2136d181-86ce-470a-94f0-d225bb0821be",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "03abfc48-f66c-41d1-9240-c7e5157e8e64",
+      "name": "Sort by date ascending",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions?sort=date_asc",
+      "method": "GET",
+      "sortNum": 27000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data[0].transactionDate",
+          "action": "equal",
+          "value": "2026-12-01"
+        }
+      ],
+      "docs": "Sorting example: oldest transaction_date first (the income transaction dated 2026-12-01).",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "18181dc0-bca9-4b9d-98ad-d10874a00654",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "03abfc48-f66c-41d1-9240-c7e5157e8e64",
+      "name": "Sort by date descending",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions?sort=date_desc",
+      "method": "GET",
+      "sortNum": 28000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data[0].id",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "docs": "Sorting example: newest transaction_date first (default sort).",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "fbf8019e-b85b-40fa-baae-d01e0c8f6457",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "03abfc48-f66c-41d1-9240-c7e5157e8e64",
+      "name": "Sort by amount ascending",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions?sort=amount_asc",
+      "method": "GET",
+      "sortNum": 29000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data[0].amount",
+          "action": "equal",
+          "value": "15000.00"
+        }
+      ],
+      "docs": "Sorting example: smallest amount first (the 15000.00 optional-fields transaction).",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "a7a1fd28-c136-47ce-be7e-80d94caf078d",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "03abfc48-f66c-41d1-9240-c7e5157e8e64",
+      "name": "Sort by amount descending",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions?sort=amount_desc",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data[0].amount",
+          "action": "equal",
+          "value": "5000000.00"
+        }
+      ],
+      "docs": "Sorting example: largest amount first (the 5000000.00 income transaction).",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "eb57e548-c625-4559-9349-8cd56556d34b",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "c10d1e37-b5e3-452e-b672-a24d74bc23c1",
+      "name": "Get current month summary",
+      "url": "{{baseUrl}}{{apiVersion}}/summary",
+      "method": "GET",
+      "sortNum": 31000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "true"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.totalIncome",
+          "action": "istype",
+          "value": "string"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.totalExpense",
+          "action": "istype",
+          "value": "string"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.balance",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "docs": "Current-month summary computed in SQL from CURRENT_DATE (income, expense, balance = income - expense, as strings).",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "0a74948a-e6c6-4ce9-a305-40948b3765ea",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "c10d1e37-b5e3-452e-b672-a24d74bc23c1",
+      "name": "Get monthly summary (2026-12)",
+      "url": "{{baseUrl}}{{apiVersion}}/summary/monthly?year=2026&month=12",
+      "method": "GET",
+      "sortNum": 32000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.year",
+          "action": "equal",
+          "value": 2026
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.month",
+          "action": "equal",
+          "value": 12
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.totalIncome",
+          "action": "equal",
+          "value": "5000000.00"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.balance",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "docs": "Selected-month summary. The fixed-date income transaction (5,000,000.00 on 2026-12-01) is included.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "e9202d1d-6f57-48f5-9ca5-b5735507473d",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "c10d1e37-b5e3-452e-b672-a24d74bc23c1",
+      "name": "Get monthly summary — month with no transactions",
+      "url": "{{baseUrl}}{{apiVersion}}/summary/monthly?year=2020&month=1",
+      "method": "GET",
+      "sortNum": 33000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.totalIncome",
+          "action": "equal",
+          "value": "0.00"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.totalExpense",
+          "action": "equal",
+          "value": "0.00"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.balance",
+          "action": "equal",
+          "value": "0.00"
+        }
+      ],
+      "docs": "A month without transactions returns zero totals.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "aa343a62-11ae-40ab-a7a4-d6695e46bde1",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "fdb13afe-9655-49a3-9ec0-8adcc411fd4d",
+      "name": "Missing authorization token",
+      "url": "{{baseUrl}}{{apiVersion}}/auth/me",
+      "method": "GET",
+      "sortNum": 34000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 401
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.message",
+          "action": "equal",
+          "value": "Authentication required"
+        }
+      ],
+      "docs": "NEGATIVE: protected endpoint without Authorization header -> 401 Authentication required.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "639747b8-4c16-45e4-a653-9e2e4422f33e",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "fdb13afe-9655-49a3-9ec0-8adcc411fd4d",
+      "name": "Invalid token",
+      "url": "{{baseUrl}}{{apiVersion}}/auth/me",
+      "method": "GET",
+      "sortNum": 35000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer invalid.token.value"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 401
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: malformed/invalid JWT -> 401 Invalid or expired token.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "5f918fdc-6c5d-45b8-9c18-106546e7072b",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "fdb13afe-9655-49a3-9ec0-8adcc411fd4d",
+      "name": "Missing authorization token on transactions endpoint",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions",
+      "method": "GET",
+      "sortNum": 36000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 401
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: protected transactions endpoint without Authorization header -> 401.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "1d905234-ced1-4a72-a04f-cd2ede709318",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "fdb13afe-9655-49a3-9ec0-8adcc411fd4d",
+      "name": "Invalid login credentials",
+      "url": "{{baseUrl}}{{apiVersion}}/auth/login",
+      "method": "POST",
+      "sortNum": 37000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 401
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.message",
+          "action": "equal",
+          "value": "Invalid email or password"
+        }
+      ],
+      "docs": "NEGATIVE: wrong password -> 401 Invalid email or password (same message as unknown email).",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"thunder.tester@example.com\",\n  \"password\": \"WrongPassword1\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "2176e735-f385-4b94-9c91-d74ac0789746",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "fdb13afe-9655-49a3-9ec0-8adcc411fd4d",
+      "name": "Invalid registration payload (invalid email)",
+      "url": "{{baseUrl}}{{apiVersion}}/auth/register",
+      "method": "POST",
+      "sortNum": 38000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.message",
+          "action": "equal",
+          "value": "Validation failed"
+        }
+      ],
+      "docs": "NEGATIVE: invalid email format -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Bad User\",\n  \"email\": \"not-an-email\",\n  \"password\": \"Password123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "c253a35b-3ef6-41e8-9acd-07a378e62307",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "fdb13afe-9655-49a3-9ec0-8adcc411fd4d",
+      "name": "Weak password on registration",
+      "url": "{{baseUrl}}{{apiVersion}}/auth/register",
+      "method": "POST",
+      "sortNum": 39000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.message",
+          "action": "equal",
+          "value": "Validation failed"
+        }
+      ],
+      "docs": "NEGATIVE: password rule is 8-72 chars with a letter and a number -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Bad User\",\n  \"email\": \"bad.user@example.com\",\n  \"password\": \"short\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "a2966299-b897-4198-93e5-b98523a45f5a",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "fdb13afe-9655-49a3-9ec0-8adcc411fd4d",
+      "name": "Duplicate email during registration",
+      "url": "{{baseUrl}}{{apiVersion}}/auth/register",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 409
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.message",
+          "action": "equal",
+          "value": "Email is already registered"
+        }
+      ],
+      "docs": "NEGATIVE: the main user already exists (registered earlier in the flow) -> 409 Email is already registered.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Duplicate User\",\n  \"email\": \"thunder.tester@example.com\",\n  \"password\": \"Password123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "2c2adcec-3c73-4709-af73-81c37591820a",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "fdb13afe-9655-49a3-9ec0-8adcc411fd4d",
+      "name": "Register second user (cross-user fixtures)",
+      "url": "{{baseUrl}}{{apiVersion}}/auth/register",
+      "method": "POST",
+      "sortNum": 41000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 201
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "true"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.token",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "docs": "SETUP (not negative): registers the second user used for cross-user isolation tests. Post-request script stores data.token -> otherAccessToken. On first run expect 201; on re-run the user exists (409) and \"Login second user\" still supplies otherAccessToken.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Other User\",\n  \"email\": \"thunder.other@example.com\",\n  \"password\": \"Password123\"\n}",
+        "form": []
+      },
+      "postReq": {
+        "runFilters": [],
+        "inlineScripts": [
+          {
+            "script": [
+              "const body = tc.response.json;",
+              "if (body && body.success && body.data && body.data.token) {",
+              "  tc.setVar(\"otherAccessToken\", body.data.token);",
+              "}"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "_id": "6adcb1de-6237-40bf-aa7a-fa56b7d6f095",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "fdb13afe-9655-49a3-9ec0-8adcc411fd4d",
+      "name": "Login second user",
+      "url": "{{baseUrl}}{{apiVersion}}/auth/login",
+      "method": "POST",
+      "sortNum": 42000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "true"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.token",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "docs": "SETUP: logs in the second user and stores data.token -> otherAccessToken (works on first and repeated runs).",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"thunder.other@example.com\",\n  \"password\": \"Password123\"\n}",
+        "form": []
+      },
+      "postReq": {
+        "runFilters": [],
+        "inlineScripts": [
+          {
+            "script": [
+              "const body = tc.response.json;",
+              "if (body && body.success && body.data && body.data.token) {",
+              "  tc.setVar(\"otherAccessToken\", body.data.token);",
+              "}"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "_id": "a2a96fd3-956b-4a9e-ab56-e84cafccce3e",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "fdb13afe-9655-49a3-9ec0-8adcc411fd4d",
+      "name": "Access another user's category",
+      "url": "{{baseUrl}}{{apiVersion}}/categories/{{categoryId}}",
+      "method": "GET",
+      "sortNum": 43000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{otherAccessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 404
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: second user's token cannot read the main user's category -> 404 (not 403, to avoid leaking existence).",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "a834212d-2ebc-4e6f-b72b-56987c02dc6b",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "fdb13afe-9655-49a3-9ec0-8adcc411fd4d",
+      "name": "Update another user's category",
+      "url": "{{baseUrl}}{{apiVersion}}/categories/{{categoryId}}",
+      "method": "PATCH",
+      "sortNum": 44000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{otherAccessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 404
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: second user cannot update the main user's category -> 404.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Hijacked Category\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "7861ff01-4d18-49b2-aa0f-f4f43cc0d861",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "fdb13afe-9655-49a3-9ec0-8adcc411fd4d",
+      "name": "Delete another user's category",
+      "url": "{{baseUrl}}{{apiVersion}}/categories/{{categoryId}}",
+      "method": "DELETE",
+      "sortNum": 45000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{otherAccessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 404
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: second user cannot delete the main user's category -> 404.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "3f57e163-4bb5-4cac-a4df-5fedf9fe3d7c",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "fdb13afe-9655-49a3-9ec0-8adcc411fd4d",
+      "name": "Use another user's category in a transaction",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions",
+      "method": "POST",
+      "sortNum": 46000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{otherAccessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 404
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: second user cannot create a transaction with the main user's category id -> 404 Category not found.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"categoryId\": \"{{expenseCategoryId}}\",\n  \"type\": \"expense\",\n  \"amount\": \"1000\",\n  \"transactionDate\": \"2026-12-01\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "2cf6e2c4-a7fe-4724-8404-73458a7c2cbc",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "fdb13afe-9655-49a3-9ec0-8adcc411fd4d",
+      "name": "Access another user's transaction",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions/{{transactionId}}",
+      "method": "GET",
+      "sortNum": 47000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{otherAccessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 404
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: second user cannot read the main user's transaction -> 404.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "f181302d-f88e-4c66-b583-1dc02435d1ea",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "fdb13afe-9655-49a3-9ec0-8adcc411fd4d",
+      "name": "Update another user's transaction",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions/{{transactionId}}",
+      "method": "PATCH",
+      "sortNum": 48000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{otherAccessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 404
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: second user cannot update the main user's transaction -> 404.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"amount\": \"1\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "c214dfb0-9771-4555-8620-df17ab487725",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "fdb13afe-9655-49a3-9ec0-8adcc411fd4d",
+      "name": "Delete another user's transaction",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions/{{transactionId}}",
+      "method": "DELETE",
+      "sortNum": 49000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{otherAccessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 404
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: second user cannot delete the main user's transaction -> 404.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "af74ee28-d236-4177-bc10-718da8ed747f",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "08911de4-2199-46d4-b656-a219e75b6b30",
+      "name": "Create category — missing required fields",
+      "url": "{{baseUrl}}{{apiVersion}}/categories",
+      "method": "POST",
+      "sortNum": 50000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.message",
+          "action": "equal",
+          "value": "Validation failed"
+        }
+      ],
+      "docs": "NEGATIVE: type is required -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Missing Type\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "5930c7c5-3416-44d2-b8a3-9799f6d03f38",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "08911de4-2199-46d4-b656-a219e75b6b30",
+      "name": "Create category — invalid type",
+      "url": "{{baseUrl}}{{apiVersion}}/categories",
+      "method": "POST",
+      "sortNum": 51000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: type must be income or expense -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Bad Type Category\",\n  \"type\": \"transfer\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "1616e901-62cd-46fa-862d-457b0a8ae3d4",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "08911de4-2199-46d4-b656-a219e75b6b30",
+      "name": "Create category — duplicate name for same type",
+      "url": "{{baseUrl}}{{apiVersion}}/categories",
+      "method": "POST",
+      "sortNum": 52000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 409
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: \"Food\" expense category already exists for every user (default category) -> 409 Conflict.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Food\",\n  \"type\": \"expense\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "ce32b8ea-b4bd-4109-bde1-45bbeeff32b3",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "08911de4-2199-46d4-b656-a219e75b6b30",
+      "name": "Get category — invalid ID format",
+      "url": "{{baseUrl}}{{apiVersion}}/categories/not-a-uuid",
+      "method": "GET",
+      "sortNum": 53000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: id must be a UUID -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "88489bfc-3bab-42d1-a38f-3509682af4be",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "08911de4-2199-46d4-b656-a219e75b6b30",
+      "name": "Get category — unknown ID",
+      "url": "{{baseUrl}}{{apiVersion}}/categories/00000000-0000-0000-0000-000000000000",
+      "method": "GET",
+      "sortNum": 54000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 404
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: well-formed UUID that does not exist (or not owned) -> 404.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "deae216e-5e3a-4166-9bdc-48a6d8c3912a",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "08911de4-2199-46d4-b656-a219e75b6b30",
+      "name": "Update category — empty body",
+      "url": "{{baseUrl}}{{apiVersion}}/categories/{{categoryId}}",
+      "method": "PATCH",
+      "sortNum": 55000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: PATCH requires at least one of name or type -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "{}",
+        "form": []
+      }
+    },
+    {
+      "_id": "c3d84ed2-6bf0-4b86-954e-6c304756b8a1",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "08911de4-2199-46d4-b656-a219e75b6b30",
+      "name": "Update category — change type while referenced by transactions",
+      "url": "{{baseUrl}}{{apiVersion}}/categories/{{expenseCategoryId}}",
+      "method": "PATCH",
+      "sortNum": 56000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 409
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: expenseCategoryId is referenced by active transactions (and the composite FK includes type) -> 409 Conflict.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"type\": \"income\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "88d6470e-6512-4cbc-8f35-9b7c2786ab07",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "08911de4-2199-46d4-b656-a219e75b6b30",
+      "name": "Delete category referenced by active transaction",
+      "url": "{{baseUrl}}{{apiVersion}}/categories/{{expenseCategoryId}}",
+      "method": "DELETE",
+      "sortNum": 57000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 409
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: deleting a category that has an active transaction is rejected -> 409 Conflict.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "514c650a-d5e8-4015-9bd7-5d538e872a9e",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "Create transaction — missing required fields",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions",
+      "method": "POST",
+      "sortNum": 58000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: categoryId is required -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"type\": \"expense\",\n  \"amount\": \"1000\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "4968f20e-408d-4a78-a3db-7e421bcb552f",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "Create transaction — negative amount",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions",
+      "method": "POST",
+      "sortNum": 59000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.message",
+          "action": "equal",
+          "value": "Validation failed"
+        }
+      ],
+      "docs": "NEGATIVE: amount must be greater than zero -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"categoryId\": \"{{expenseCategoryId}}\",\n  \"type\": \"expense\",\n  \"amount\": \"-1000\",\n  \"transactionDate\": \"2026-12-01\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "d1fb1eae-c8ac-4622-839e-ead4659ee12a",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "Create transaction — zero amount",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions",
+      "method": "POST",
+      "sortNum": 60000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: amount must be greater than zero -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"categoryId\": \"{{expenseCategoryId}}\",\n  \"type\": \"expense\",\n  \"amount\": \"0\",\n  \"transactionDate\": \"2026-12-01\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "e64d752c-875d-481a-b8e2-f30ecd0d1e67",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "Create transaction — invalid amount format",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions",
+      "method": "POST",
+      "sortNum": 61000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: amount must be a number with at most 2 decimal places -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"categoryId\": \"{{expenseCategoryId}}\",\n  \"type\": \"expense\",\n  \"amount\": \"abc\",\n  \"transactionDate\": \"2026-12-01\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "c976aaa8-f749-46ad-9882-8932c95db721",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "Create transaction — more than two decimal places",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions",
+      "method": "POST",
+      "sortNum": 62000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: amount with 3 decimal places is rejected by validation -> 400.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"categoryId\": \"{{expenseCategoryId}}\",\n  \"type\": \"expense\",\n  \"amount\": \"10.123\",\n  \"transactionDate\": \"2026-12-01\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "9344ff39-3db4-4001-8907-8e84a04fc0cd",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "Create transaction — invalid type",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions",
+      "method": "POST",
+      "sortNum": 63000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: type must be income or expense -> 400.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"categoryId\": \"{{expenseCategoryId}}\",\n  \"type\": \"transfer\",\n  \"amount\": \"1000\",\n  \"transactionDate\": \"2026-12-01\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "1b32c864-732a-4bed-98a4-ebcc9773bc93",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "Create transaction — invalid category ID format",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions",
+      "method": "POST",
+      "sortNum": 64000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: categoryId must be a UUID -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"categoryId\": \"not-a-uuid\",\n  \"type\": \"expense\",\n  \"amount\": \"1000\",\n  \"transactionDate\": \"2026-12-01\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "e430ef09-d6fc-40ce-8f58-8cff84fcfa75",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "Create transaction — unknown category ID",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions",
+      "method": "POST",
+      "sortNum": 65000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 404
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: a well-formed but nonexistent category -> 404 Category not found.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"type\": \"expense\",\n  \"amount\": \"1000\",\n  \"transactionDate\": \"2026-12-01\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "b34beca0-0b06-4980-9455-c07f77b0274a",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "Create transaction — category type mismatch",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions",
+      "method": "POST",
+      "sortNum": 66000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: income transaction cannot use an expense category -> 400 Validation failed (procedure TX004).",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"categoryId\": \"{{expenseCategoryId}}\",\n  \"type\": \"income\",\n  \"amount\": \"1000\",\n  \"transactionDate\": \"2026-12-01\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "5cb7c26f-7139-42c4-acbd-2badefd36133",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "Create transaction — invalid transaction date",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions",
+      "method": "POST",
+      "sortNum": 67000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: 2026-02-31 is not a valid calendar date (and must be YYYY-MM-DD) -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"categoryId\": \"{{expenseCategoryId}}\",\n  \"type\": \"expense\",\n  \"amount\": \"1000\",\n  \"transactionDate\": \"2026-02-31\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "9717f50f-f8b2-4ec9-aac9-232a590a0350",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "Create transaction — description too long",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions",
+      "method": "POST",
+      "sortNum": 68000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: description max length is 1000 characters -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"categoryId\": \"{{expenseCategoryId}}\",\n  \"type\": \"expense\",\n  \"amount\": \"1000\",\n  \"description\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n  \"transactionDate\": \"2026-12-01\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "4526bed4-9e54-47d8-bcc5-d51e2cccd6e1",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "List transactions — invalid date range (startDate after endDate)",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions?startDate=2026-12-31&endDate=2026-01-01",
+      "method": "GET",
+      "sortNum": 69000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: endDate must be on or after startDate -> 400 Validation failed (procedure TX004).",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "6765a730-e086-4213-b372-82f39fdc95fa",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "List transactions — invalid pagination (page=0)",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions?page=0",
+      "method": "GET",
+      "sortNum": 70000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: page must be at least 1 -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "9783e6c0-d228-4f4f-bd06-687e34718eea",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "List transactions — invalid pagination (limit=101)",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions?limit=101",
+      "method": "GET",
+      "sortNum": 71000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: limit must be between 1 and 100 -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "de89cc24-de55-4919-8834-4536b80a5d22",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "List transactions — invalid sort parameter",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions?sort=password",
+      "method": "GET",
+      "sortNum": 72000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: sort must be one of date_desc/date_asc/amount_desc/amount_asc -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "853c0928-7658-452c-8fe2-4e57b593fb58",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "List transactions — invalid type filter",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions?type=transfer",
+      "method": "GET",
+      "sortNum": 73000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: type filter must be income or expense -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "711adeb3-753c-42c4-ba06-84f971500891",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "List transactions — invalid categoryId filter",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions?categoryId=not-a-uuid",
+      "method": "GET",
+      "sortNum": 74000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: categoryId filter must be a UUID -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "cc85093b-9d9e-42a1-84c2-c879b46c087d",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "List transactions — invalid startDate format",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions?startDate=2026-02-31",
+      "method": "GET",
+      "sortNum": 75000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: startDate must be a valid YYYY-MM-DD calendar date -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "6ec3ae53-f833-434f-b4ec-df8da9743605",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "Update transaction — empty body",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions/{{transactionId}}",
+      "method": "PATCH",
+      "sortNum": 76000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: PATCH requires at least one field -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "{}",
+        "form": []
+      }
+    },
+    {
+      "_id": "d6d7055d-5d37-456c-944d-62e82483a923",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "Update transaction — negative amount",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions/{{transactionId}}",
+      "method": "PATCH",
+      "sortNum": 77000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: amount must be greater than zero -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"amount\": \"-1\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "eab52c52-bd6f-45fc-be4e-5dd75f694800",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "Get transaction — invalid ID format",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions/not-a-uuid",
+      "method": "GET",
+      "sortNum": 78000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: id must be a UUID -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "f6f49837-de4d-41e2-9290-18922fd8e449",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "ed41a5ab-3554-46d5-90ac-dec1f09faf07",
+      "name": "Get transaction — unknown ID",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions/00000000-0000-0000-0000-000000000000",
+      "method": "GET",
+      "sortNum": 79000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 404
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: well-formed UUID that does not exist (or not owned) -> 404.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "aa38e816-0366-4c04-aa9e-77c3857fec7d",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "82b7b8cf-1980-417d-949e-ab551098f91d",
+      "name": "Summary — missing authorization token",
+      "url": "{{baseUrl}}{{apiVersion}}/summary",
+      "method": "GET",
+      "sortNum": 80000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 401
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: summary endpoint without token -> 401.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "138fe0f6-3263-4c8b-b753-dec60ee6ea11",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "82b7b8cf-1980-417d-949e-ab551098f91d",
+      "name": "Monthly summary — missing year and month",
+      "url": "{{baseUrl}}{{apiVersion}}/summary/monthly",
+      "method": "GET",
+      "sortNum": 81000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: year and month are required query parameters -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "9b0a9c39-d1db-4f00-8286-a09adb555716",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "82b7b8cf-1980-417d-949e-ab551098f91d",
+      "name": "Monthly summary — invalid month (13)",
+      "url": "{{baseUrl}}{{apiVersion}}/summary/monthly?year=2026&month=13",
+      "method": "GET",
+      "sortNum": 82000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: month must be between 1 and 12 -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "098cce7f-cfbc-4ce4-a73c-f9015e693203",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "82b7b8cf-1980-417d-949e-ab551098f91d",
+      "name": "Monthly summary — invalid year (1800)",
+      "url": "{{baseUrl}}{{apiVersion}}/summary/monthly?year=1800&month=1",
+      "method": "GET",
+      "sortNum": 83000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 400
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: year must be between 1900 and 2100 -> 400 Validation failed.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "87981fa9-1c78-47e1-bbb1-6ba48491e633",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "375511fd-452a-41f5-8bfb-2c269e98c1f4",
+      "name": "Delete expense transaction",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions/{{transactionId}}",
+      "method": "DELETE",
+      "sortNum": 84000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "true"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.deletedAt",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "docs": "DESTRUCTIVE: soft-deletes the main expense transaction (sets is_deleted = true; row is preserved). Requires transactionId from \"Create expense transaction\".",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "0b63f8ff-68ed-4407-a721-70c715ca5528",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "375511fd-452a-41f5-8bfb-2c269e98c1f4",
+      "name": "Delete income transaction",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions/{{incomeTransactionId}}",
+      "method": "DELETE",
+      "sortNum": 85000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "true"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.deletedAt",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "docs": "DESTRUCTIVE: soft-deletes the income transaction using incomeTransactionId (from \"Create income transaction\").",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "b7dec1cf-434f-42cb-b257-d96cab7c5e0f",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "375511fd-452a-41f5-8bfb-2c269e98c1f4",
+      "name": "Delete optional-fields transaction",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions/{{optionalTransactionId}}",
+      "method": "DELETE",
+      "sortNum": 86000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "true"
+        }
+      ],
+      "docs": "DESTRUCTIVE: soft-deletes the optional-fields transaction using optionalTransactionId.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "bfbda978-24eb-4d38-a414-4fe002b0c752",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "375511fd-452a-41f5-8bfb-2c269e98c1f4",
+      "name": "Delete expense category",
+      "url": "{{baseUrl}}{{apiVersion}}/categories/{{expenseCategoryId}}",
+      "method": "DELETE",
+      "sortNum": 87000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "true"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.deletedAt",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "docs": "DESTRUCTIVE: soft-deletes the expense category after all its transactions were deleted. Uses expenseCategoryId.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "e9383d25-fe69-4e9a-b847-5658bbf71228",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "375511fd-452a-41f5-8bfb-2c269e98c1f4",
+      "name": "Delete income category",
+      "url": "{{baseUrl}}{{apiVersion}}/categories/{{incomeCategoryId}}",
+      "method": "DELETE",
+      "sortNum": 88000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 200
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "true"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.deletedAt",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "docs": "DESTRUCTIVE: soft-deletes the income category after deleting its transaction. Uses incomeCategoryId.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "8f4598bc-3208-43ae-8246-695f3f488862",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "44db060d-fff3-480c-9590-860a865d46fd",
+      "name": "Get deleted transaction",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions/{{transactionId}}",
+      "method": "GET",
+      "sortNum": 89000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 404
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: transactionId now points to a soft-deleted transaction -> 404.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "7f29a8e6-d5b9-40b5-ad54-cc45917e1bd2",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "44db060d-fff3-480c-9590-860a865d46fd",
+      "name": "Updating a deleted transaction",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions/{{transactionId}}",
+      "method": "PATCH",
+      "sortNum": 90000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 404
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: updating a soft-deleted transaction -> 404.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"amount\": \"1\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "d7e2a2ce-bcdc-4d36-942c-ea2f2bf5b8be",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "44db060d-fff3-480c-9590-860a865d46fd",
+      "name": "Delete already-deleted transaction",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions/{{transactionId}}",
+      "method": "DELETE",
+      "sortNum": 91000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 404
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: deleting an already soft-deleted transaction -> 404.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "c61e588a-0523-4ab0-a628-e688db74fb9d",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "44db060d-fff3-480c-9590-860a865d46fd",
+      "name": "Create transaction with deleted category",
+      "url": "{{baseUrl}}{{apiVersion}}/transactions",
+      "method": "POST",
+      "sortNum": 92000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 404
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: soft-deleted categories cannot be used for new transactions -> 404 Category not found.",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"categoryId\": \"{{expenseCategoryId}}\",\n  \"type\": \"expense\",\n  \"amount\": \"1000\",\n  \"transactionDate\": \"2026-12-01\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "074421da-7ff7-40af-978e-b8b60e39a226",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "44db060d-fff3-480c-9590-860a865d46fd",
+      "name": "Get deleted category",
+      "url": "{{baseUrl}}{{apiVersion}}/categories/{{expenseCategoryId}}",
+      "method": "GET",
+      "sortNum": 93000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 404
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: soft-deleted category is hidden from reads -> 404.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    },
+    {
+      "_id": "542ee5f6-c3fc-4d68-80c8-8933c858ffd1",
+      "colId": "cdf49c28-6e02-43f6-8f0b-c6a51c736bde",
+      "containerId": "44db060d-fff3-480c-9590-860a865d46fd",
+      "name": "Delete already-deleted category",
+      "url": "{{baseUrl}}{{apiVersion}}/categories/{{expenseCategoryId}}",
+      "method": "DELETE",
+      "sortNum": 94000,
+      "created": "2026-12-21T03:14:41.279Z",
+      "modified": "2026-12-21T03:14:41.279Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": 404
+        },
+        {
+          "type": "json-query",
+          "custom": "json.success",
+          "action": "equal",
+          "value": "false"
+        }
+      ],
+      "docs": "NEGATIVE: deleting an already soft-deleted category -> 404.",
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      }
+    }
+  ],
+  "settings": {},
+  "ref": "expense-tracker#cdf49c28-6e02-43f6-8f0b-c6a51c736bde#94#2026-12-21T03:14:41.279Z#11#manual"
+}
