@@ -28,7 +28,7 @@ CREATE PROCEDURE sp_create_user(
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = pg_catalog, public, pg_temp
 AS $$
 DECLARE
     v_email VARCHAR(255);
@@ -90,7 +90,7 @@ CREATE PROCEDURE sp_login_user(
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = pg_catalog, public, pg_temp
 AS $$
 DECLARE
     v_email VARCHAR(255);
@@ -137,7 +137,7 @@ CREATE PROCEDURE sp_get_user_by_id(
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = pg_catalog, public, pg_temp
 AS $$
 DECLARE
     v_user RECORD;
@@ -174,7 +174,7 @@ CREATE PROCEDURE sp_update_user(
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = pg_catalog, public, pg_temp
 AS $$
 DECLARE
     v_email VARCHAR(255);
@@ -242,7 +242,7 @@ CREATE PROCEDURE sp_create_category(
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = pg_catalog, public, pg_temp
 AS $$
 DECLARE
     v_name VARCHAR(100);
@@ -297,7 +297,7 @@ CREATE PROCEDURE sp_get_categories(
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = pg_catalog, public, pg_temp
 AS $$
 DECLARE
     v_data jsonb;
@@ -326,7 +326,7 @@ CREATE PROCEDURE sp_get_category_by_id(
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = pg_catalog, public, pg_temp
 AS $$
 DECLARE
     v_cat RECORD;
@@ -365,7 +365,7 @@ CREATE PROCEDURE sp_update_category(
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = pg_catalog, public, pg_temp
 AS $$
 DECLARE
     v_name VARCHAR(100);
@@ -449,7 +449,7 @@ CREATE PROCEDURE sp_delete_category(
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = pg_catalog, public, pg_temp
 AS $$
 DECLARE
     v_now TIMESTAMPTZ := NOW();
@@ -506,7 +506,7 @@ CREATE PROCEDURE sp_create_transaction(
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = pg_catalog, public, pg_temp
 AS $$
 DECLARE
     v_cat   RECORD;
@@ -595,7 +595,7 @@ CREATE PROCEDURE sp_get_transactions(
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = pg_catalog, public, pg_temp
 AS $$
 DECLARE
     v_page      INTEGER := coalesce(p_page, 1);
@@ -687,7 +687,7 @@ CREATE PROCEDURE sp_get_transaction_by_id(
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = pg_catalog, public, pg_temp
 AS $$
 DECLARE
     v_txn RECORD;
@@ -736,7 +736,7 @@ CREATE PROCEDURE sp_update_transaction(
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = pg_catalog, public, pg_temp
 AS $$
 DECLARE
     v_existing RECORD;
@@ -838,7 +838,7 @@ CREATE PROCEDURE sp_delete_transaction(
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = pg_catalog, public, pg_temp
 AS $$
 DECLARE
     v_now TIMESTAMPTZ := NOW();
@@ -879,7 +879,7 @@ CREATE PROCEDURE sp_get_financial_summary(
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = pg_catalog, public, pg_temp
 AS $$
 DECLARE
     v_start        DATE := date_trunc('month', CURRENT_DATE)::date;
@@ -918,7 +918,7 @@ CREATE PROCEDURE sp_get_monthly_summary(
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = pg_catalog, public, pg_temp
 AS $$
 DECLARE
     v_start   DATE;
@@ -970,7 +970,7 @@ CREATE PROCEDURE sp_health_check(
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = pg_catalog, public, pg_temp
 AS $$
 BEGIN
     -- Touches the database so a dead connection or broken schema fails the call.
